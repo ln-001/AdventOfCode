@@ -8,5 +8,7 @@
     </PropertyGroup>
     <ItemGroup>
         <None Update="input.txt" CopyToOutputDirectory="PreserveNewest" />
+        <None Update="input2.txt" CopyToOutputDirectory="PreserveNewest" />
+        <None Update="input3.txt" CopyToOutputDirectory="PreserveNewest" />
     </ItemGroup>
 </Project>
