@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Text;
@@ -257,11 +258,9 @@ Console.WriteLine(BarCodes("input6.txt"));
 static int BarCode(string filePath)
 {
     var barcode = string.Concat(File.ReadAllLines(filePath));
-
     
     var numberOfOperations = 0;
-
-   
+    
         var n =  barcode.Length;
         var stampSize = 0;
 
@@ -297,9 +296,118 @@ static int BarCode(string filePath)
             numberOfOperations += stampSize;
             
         }
-    
-    
+        
     return numberOfOperations;
 }
 
 Console.WriteLine(BarCode("input6.txt"));
+
+
+// Day 5
+
+// Part 1
+
+static int Microwave(string filepath)
+{
+    var buttons = string.Concat(File.ReadAllLines(filepath)).Split(' ');
+    var numbers = new HashSet<int>();
+    
+    foreach (var button in buttons)
+    {
+        numbers.Add(Calculate(0, button));
+    }
+
+    foreach (var buttonx in buttons)
+    {
+        foreach (var buttony in buttons)
+        {
+            var value1 = Calculate(0, buttonx);
+            numbers.Add(Calculate(value1, buttony));
+        }
+    }
+    
+    foreach (var buttonX in buttons)
+    {
+        foreach (var buttonY in buttons)
+        {
+            foreach (var buttonZ in buttons)
+            {
+                var value1 = Calculate(0, buttonX);
+                var value2 = Calculate(value1, buttonY);
+                numbers.Add(Calculate(value2, buttonZ));
+            }
+        }
+    }
+
+    return numbers.Sum();
+
+}
+
+static int Calculate(int value, string button)
+{
+    if (button is ['[',_,']'])
+    {
+        return int.Parse(value == 0 ? button[1].ToString() : string.Concat(value.ToString(),button[1].ToString()));
+    }
+
+    if (button is ['[', '*', _, ']'])
+    {
+        return value * int.Parse(button[2].ToString());
+    }
+    
+    if (button is ['[', '/', _, ']'])
+    {
+        return value / int.Parse(button[2].ToString());
+    }
+
+    if (button.Equals("[oct]"))
+    {
+        return Convert.ToInt32(Convert.ToString(value, 8));
+    }
+
+    if (button.Equals("[bksp]"))
+    {
+        var resultString = value.ToString();
+        return value != 0 ? int.Parse( resultString.Length > 1 ? resultString[..^1] : resultString) : value;
+    }
+
+    if (button is ['[', _, '-', '>', _, ']'])
+    {
+        return value == 0 ? int.Parse(button[4].ToString()) : int.Parse(value.ToString().Replace(button[1], button[4]));
+    }
+
+    return 0;
+}
+
+Console.WriteLine(Microwave("input7.txt"));
+
+
+// Part 2
+
+static int MicrowaveUnlimited(string filepath)
+{
+    var buttons = File.ReadAllText(filepath)
+        .Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
+
+    var numbers = new HashSet<int> { 0 };
+    var value = 0;
+    IterateButtons(buttons, value, numbers);
+    return numbers.Sum();
+}
+
+static void IterateButtons(string[] buttons, int value, HashSet<int> numbers)
+{
+    numbers.Add(value);
+    foreach (var button in buttons)
+    {
+        var v = Calculate(value, button);
+        if (v > 9999)
+            continue;
+        if (numbers.Contains(v))
+            continue;
+        IterateButtons(buttons, v, numbers);
+    }
+}
+
+
+Console.WriteLine(MicrowaveUnlimited("input7.txt"));

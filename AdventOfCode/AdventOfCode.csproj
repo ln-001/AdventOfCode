@@ -13,6 +13,6 @@
         <None Update="input4.txt" CopyToOutputDirectory="PreserveNewest" />
         <None Update="input5.txt" CopyToOutputDirectory="PreserveNewest" />
         <None Update="input6.txt" CopyToOutputDirectory="PreserveNewest" />
-
+        <None Update="input7.txt" CopyToOutputDirectory="PreserveNewest" />
     </ItemGroup>
 </Project>
