@@ -7,12 +7,27 @@
         <Nullable>enable</Nullable>
     </PropertyGroup>
     <ItemGroup>
-        <None Update="input.txt" CopyToOutputDirectory="PreserveNewest" />
-        <None Update="input2.txt" CopyToOutputDirectory="PreserveNewest" />
-        <None Update="input3.txt" CopyToOutputDirectory="PreserveNewest" />
-        <None Update="input4.txt" CopyToOutputDirectory="PreserveNewest" />
-        <None Update="input5.txt" CopyToOutputDirectory="PreserveNewest" />
-        <None Update="input6.txt" CopyToOutputDirectory="PreserveNewest" />
-        <None Update="input7.txt" CopyToOutputDirectory="PreserveNewest" />
+        <None Update="Input\input.txt">
+          <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </None>
+        <None Update="Input\input2.txt">
+          <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </None>
+        <None Update="Input\input3.txt">
+          <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </None>
+        <None Update="Input\input4.txt">
+          <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </None>
+        <None Update="Input\input5.txt">
+          <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </None>
+        <None Update="Input\input6.txt">
+          <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </None>
+        <None Update="Input\input7.txt">
+          <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </None>
+
     </ItemGroup>
 </Project>
