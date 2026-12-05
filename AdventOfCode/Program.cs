@@ -252,3 +252,54 @@ static int BarCodes(string filePath)
 }
 
 Console.WriteLine(BarCodes("input6.txt"));
+
+// Part 2
+static int BarCode(string filePath)
+{
+    var barcode = string.Concat(File.ReadAllLines(filePath));
+
+    
+    var numberOfOperations = 0;
+
+   
+        var n =  barcode.Length;
+        var stampSize = 0;
+
+        if (barcode.Distinct().Count() == 1 || (barcode.Distinct().Count() == 2 && barcode.Contains('?')))
+        {
+            numberOfOperations += 1;
+        }
+        else
+        {
+            for (var i = 1; i <= n; i++)
+            {
+                var stamp = new char[i];
+                Array.Fill(stamp, '?');
+                var matches = true;
+                
+                for (var c = 0; c < n; c++)
+                {
+                    if (barcode[c] == '?')
+                        continue;
+                    var positionsToCheck = c % i;
+                
+                    if (stamp[positionsToCheck] == '?')
+                        stamp[positionsToCheck] = barcode[c];
+                
+                    else if (stamp[positionsToCheck] != barcode[c])
+                        matches = false;
+    
+                } 
+                stampSize = stamp.Length;
+                if (matches)
+                    break;
+            }
+            numberOfOperations += stampSize;
+            
+        }
+    
+    
+    return numberOfOperations;
+}
+
+Console.WriteLine(BarCode("input6.txt"));
