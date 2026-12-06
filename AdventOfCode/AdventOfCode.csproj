@@ -28,6 +28,11 @@
         <None Update="Input\input7.txt">
           <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </None>
-
+        <None Update="Input\input8.txt">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </None>
+    </ItemGroup>
+    <ItemGroup>
+      <PackageReference Include="Neo4j.Driver" Version="6.5.1" />
     </ItemGroup>
 </Project>
